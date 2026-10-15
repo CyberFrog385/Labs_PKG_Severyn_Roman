@@ -4,6 +4,23 @@
 #include <thread>
 #include <vector>
 
+namespace {
+
+void join_all(std::vector<std::thread>& threads) {
+    for (size_t i = 0; i < threads.size(); ++i) {
+        threads[i].join();
+    }
+}
+
+void run_chunk(const std::function<void(int, int)>& range_fn, int y0, int y1) {
+    try {
+        range_fn(y0, y1);
+    } catch (...) {
+    }
+}
+
+}
+
 Progress::Progress()
     : value(0), total(0) {
 }
@@ -28,14 +45,17 @@ void parallel_rows(int rows, int thread_count, const std::function<void(int, int
     }
     int chunk = (rows + thread_count - 1) / thread_count;
     std::vector<std::thread> threads;
-    for (int t = 0; t < thread_count; ++t) {
-        int y0 = t * chunk;
-        int y1 = y0 + chunk;
-        if (y1 > rows) y1 = rows;
-        if (y0 >= y1) break;
-        threads.push_back(std::thread(range_fn, y0, y1));
+    try {
+        for (int t = 0; t < thread_count; ++t) {
+            int y0 = t * chunk;
+            int y1 = y0 + chunk;
+            if (y1 > rows) y1 = rows;
+            if (y0 >= y1) break;
+            threads.push_back(std::thread(run_chunk, std::ref(range_fn), y0, y1));
+        }
+    } catch (...) {
+        join_all(threads);
+        throw;
     }
-    for (size_t i = 0; i < threads.size(); ++i) {
-        threads[i].join();
-    }
+    join_all(threads);
 }

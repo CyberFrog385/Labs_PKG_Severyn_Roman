@@ -21,14 +21,23 @@ public:
     void dispatch(int op);
     void tick();
     void open_path(const char* path);
+    void on_slider_changed(Fl_Widget* widget);
 
     Worker worker;
 
+protected:
+    void resize(int x, int y, int w, int h);
+
 private:
     void build_ui();
+    void relayout();
+    void toggle_fullscreen();
     void open_image();
     void save_result();
-    void start_operation(int op);
+    void start_operation(int op, bool live = false);
+    int slider_operation(Fl_Widget* widget) const;
+    int constant_operation() const;
+    bool ensure_idle();
     void apply_result();
     void reset_to_original();
     void refresh_histograms();
@@ -52,6 +61,18 @@ private:
     Fl_Value_Slider* clahe_tiles_slider;
     Fl_Progress* progress_bar;
     Fl_Box* status_box;
+    Fl_Button* apply_button;
+    Fl_Button* reset_button;
+    Fl_Box* hint_box;
+
+    int active_op;
+    int live_op;
+    bool live_pending;
+    bool is_fullscreen;
+    int saved_x;
+    int saved_y;
+    int saved_w;
+    int saved_h;
 };
 
 #endif

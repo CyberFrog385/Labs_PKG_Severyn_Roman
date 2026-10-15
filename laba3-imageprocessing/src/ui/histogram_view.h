@@ -13,9 +13,14 @@ public:
     void draw() FL_OVERRIDE;
 
 private:
+    void draw_bars(int plot_x, int plot_y, int plot_h, double scale, double bin_width) const;
+    void draw_after_line(int plot_x, int plot_y, int plot_h, double scale, double bin_width) const;
+    void draw_labels(int plot_x, int plot_y, int plot_w, int plot_h, int maximum) const;
+
     int before[256];
     int after[256];
     bool has_after;
+    int scale_max;
 };
 
 #endif

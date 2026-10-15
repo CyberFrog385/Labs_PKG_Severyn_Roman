@@ -15,10 +15,51 @@ void report_row(Progress* progress) {
     }
 }
 
+void compute_tile_histogram(const ImageBuffer& plane, int x0, int y0, int x1, int y1, int histogram[256]) {
+    for (int i = 0; i < 256; ++i) histogram[i] = 0;
+    for (int y = y0; y < y1; ++y) {
+        const unsigned char* row = plane.row(y);
+        for (int x = x0; x < x1; ++x) {
+            histogram[row[x]] += 1;
+        }
+    }
+}
+
+void clip_histogram(int histogram[256], int pixels, double clip_factor) {
+    double limit = clip_factor * pixels / 256.0;
+    if (limit < 1.0) limit = 1.0;
+    int limit_int = static_cast<int>(limit);
+    if (limit_int < 1) limit_int = 1;
+    int clipped = 0;
+    for (int i = 0; i < 256; ++i) {
+        if (histogram[i] > limit_int) {
+            clipped += histogram[i] - limit_int;
+            histogram[i] = limit_int;
+        }
+    }
+    int extra = clipped / 256;
+    int remainder = clipped % 256;
+    for (int i = 0; i < 256; ++i) {
+        histogram[i] += extra;
+        if (i < remainder) histogram[i] += 1;
+    }
+}
+
+void histogram_to_map(const int histogram[256], int pixels, unsigned char map[256]) {
+    int cdf = 0;
+    for (int i = 0; i < 256; ++i) {
+        cdf += histogram[i];
+        long value = static_cast<long>(cdf) * 255 / pixels;
+        if (value < 0) value = 0;
+        if (value > 255) value = 255;
+        map[i] = static_cast<unsigned char>(value);
+    }
+}
+
 std::vector<unsigned char> build_tile_maps(const ImageBuffer& plane,
-                                           int tiles_x,
-                                           int tiles_y,
-                                           double clip_factor) {
+                                            int tiles_x,
+                                            int tiles_y,
+                                            double clip_factor) {
     int w = plane.width();
     int h = plane.height();
     int tile_w = (w + tiles_x - 1) / tiles_x;
@@ -39,44 +80,11 @@ std::vector<unsigned char> build_tile_maps(const ImageBuffer& plane,
             if (pixels < 1) pixels = 1;
 
             int histogram[256];
-            for (int i = 0; i < 256; ++i) histogram[i] = 0;
-            for (int y = y0; y < y1; ++y) {
-                const unsigned char* row = plane.row(y);
-                for (int x = x0; x < x1; ++x) {
-                    histogram[row[x]] += 1;
-                }
-            }
-
-            double limit = clip_factor * pixels / 256.0;
-            if (limit < 1.0) limit = 1.0;
-            int limit_int = static_cast<int>(limit);
-            int clipped = 0;
-            for (int i = 0; i < 256; ++i) {
-                if (histogram[i] > limit_int) {
-                    clipped += histogram[i] - limit_int;
-                    histogram[i] = limit_int;
-                }
-            }
-            int to_redistribute = clipped;
-            int step = 0;
-            while (to_redistribute > 0) {
-                if (histogram[step] < limit_int) {
-                    histogram[step] += 1;
-                    to_redistribute -= 1;
-                }
-                step += 1;
-                if (step >= 256) step = 0;
-            }
+            compute_tile_histogram(plane, x0, y0, x1, y1, histogram);
+            clip_histogram(histogram, pixels, clip_factor);
 
             unsigned char* map = &maps[(static_cast<size_t>(ty) * tiles_x + tx) * 256];
-            int cdf = 0;
-            for (int i = 0; i < 256; ++i) {
-                cdf += histogram[i];
-                int value = cdf * 255 / pixels;
-                if (value < 0) value = 0;
-                if (value > 255) value = 255;
-                map[i] = static_cast<unsigned char>(value);
-            }
+            histogram_to_map(histogram, pixels, map);
         }
     }
     return maps;
@@ -102,15 +110,15 @@ ImageBuffer clahe_plane(const ImageBuffer& plane,
             int ty0 = static_cast<int>(floor(gy));
             double fy = gy - ty0;
             int ty1 = ty0 + 1;
-            ty0 = ImageBuffer::clamp_int(ty0, 0, tiles_y - 1);
-            ty1 = ImageBuffer::clamp_int(ty1, 0, tiles_y - 1);
+            ty0 = ImageBuffer::reflect_coord(ty0, tiles_y);
+            ty1 = ImageBuffer::reflect_coord(ty1, tiles_y);
             for (int x = 0; x < w; ++x) {
                 double gx = (x + 0.5) / tile_w - 0.5;
                 int tx0 = static_cast<int>(floor(gx));
                 double fx = gx - tx0;
                 int tx1 = tx0 + 1;
-                tx0 = ImageBuffer::clamp_int(tx0, 0, tiles_x - 1);
-                tx1 = ImageBuffer::clamp_int(tx1, 0, tiles_x - 1);
+                tx0 = ImageBuffer::reflect_coord(tx0, tiles_x);
+                tx1 = ImageBuffer::reflect_coord(tx1, tiles_x);
                 int v = src[x];
                 double v00 = maps[(static_cast<size_t>(ty0) * tiles_x + tx0) * 256 + v];
                 double v10 = maps[(static_cast<size_t>(ty0) * tiles_x + tx1) * 256 + v];
@@ -129,24 +137,18 @@ ImageBuffer clahe_plane(const ImageBuffer& plane,
 
 }
 
-ImageBuffer clahe(const ImageBuffer& image, int tiles_per_axis, double clip_factor, Progress* progress) {
-    if (image.empty()) {
-        return ImageBuffer(image.width(), image.height(), image.channels());
-    }
-    if (tiles_per_axis < 2) tiles_per_axis = 2;
-    if (tiles_per_axis > 32) tiles_per_axis = 32;
-    if (clip_factor < 0.5) clip_factor = 0.5;
+namespace {
 
+ImageBuffer clahe_gray(const ImageBuffer& image, int tiles_per_axis, double clip_factor, Progress* progress) {
+    if (progress) progress->reset(image.height());
+    std::vector<unsigned char> maps = build_tile_maps(image, tiles_per_axis, tiles_per_axis, clip_factor);
+    return clahe_plane(image, maps, tiles_per_axis, tiles_per_axis, progress);
+}
+
+ImageBuffer clahe_color(const ImageBuffer& image, int tiles_per_axis, double clip_factor, Progress* progress) {
     int w = image.width();
     int h = image.height();
     int ch = image.channels();
-
-    if (ch == 1) {
-        if (progress) progress->reset(h);
-        std::vector<unsigned char> maps = build_tile_maps(image, tiles_per_axis, tiles_per_axis, clip_factor);
-        return clahe_plane(image, maps, tiles_per_axis, tiles_per_axis, progress);
-    }
-
     if (progress) progress->reset(h * 3);
     ImageBuffer value_plane(w, h, 1);
     parallel_rows(h, max_threads(), [&](int y0, int y1) {
@@ -185,4 +187,19 @@ ImageBuffer clahe(const ImageBuffer& image, int tiles_per_axis, double clip_fact
         }
     });
     return out;
+}
+
+}
+
+ImageBuffer clahe(const ImageBuffer& image, int tiles_per_axis, double clip_factor, Progress* progress) {
+    if (image.empty()) {
+        return ImageBuffer(image.width(), image.height(), image.channels());
+    }
+    if (tiles_per_axis < 2) tiles_per_axis = 2;
+    if (tiles_per_axis > 32) tiles_per_axis = 32;
+    if (clip_factor < 0.5) clip_factor = 0.5;
+    if (image.channels() == 1) {
+        return clahe_gray(image, tiles_per_axis, clip_factor, progress);
+    }
+    return clahe_color(image, tiles_per_axis, clip_factor, progress);
 }

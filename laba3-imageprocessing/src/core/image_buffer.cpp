@@ -73,9 +73,9 @@ int ImageBuffer::clamp_coord(int value, int size) {
 
 int ImageBuffer::reflect_coord(int value, int size) {
     if (size <= 1) return 0;
-    while (value < 0 || value >= size) {
-        if (value < 0) value = -value;
-        if (value >= size) value = 2 * size - 2 - value;
-    }
-    return value;
+    int period = 2 * size - 2;
+    int m = value % period;
+    if (m < 0) m += period;
+    if (m >= size) m = period - m;
+    return m;
 }

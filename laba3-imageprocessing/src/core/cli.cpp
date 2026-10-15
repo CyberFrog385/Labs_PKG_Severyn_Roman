@@ -63,6 +63,27 @@ void print_usage() {
     printf("  hist\n");
 }
 
+bool run_arithmetic(const std::string& op, const ImageBuffer& input, int argc, char** argv, ImageBuffer& out) {
+    if (op == "add") { out = pixel_add_constant(input, get_param_int(argc, argv, "value", 30), NULL); return true; }
+    if (op == "sub") { out = pixel_subtract_constant(input, get_param_int(argc, argv, "value", 30), NULL); return true; }
+    if (op == "mul") { out = pixel_multiply_constant(input, get_param_double(argc, argv, "factor", 1.3), NULL); return true; }
+    if (op == "div") { out = pixel_divide_constant(input, get_param_double(argc, argv, "divisor", 1.3), NULL); return true; }
+    return false;
+}
+
+bool run_bitwise(const std::string& op, const ImageBuffer& input, int argc, char** argv, ImageBuffer& out) {
+    if (op == "and") { out = pixel_and_constant(input, get_param_int(argc, argv, "value", 240), NULL); return true; }
+    if (op == "or") { out = pixel_or_constant(input, get_param_int(argc, argv, "value", 15), NULL); return true; }
+    if (op == "xor") { out = pixel_xor_constant(input, get_param_int(argc, argv, "value", 255), NULL); return true; }
+    return false;
+}
+
+bool run_unary(const std::string& op, const ImageBuffer& input, int argc, char** argv, ImageBuffer& out) {
+    if (op == "gamma") { out = pixel_gamma(input, get_param_double(argc, argv, "gamma", 0.5), NULL); return true; }
+    if (op == "neg") { out = pixel_negative(input, NULL); return true; }
+    return false;
+}
+
 ImageBuffer run_operation(const std::string& op,
                           const ImageBuffer& input,
                           int argc,
@@ -82,16 +103,13 @@ ImageBuffer run_operation(const std::string& op,
         double clip = get_param_double(argc, argv, "clip", 2.0);
         return clahe(input, tiles, clip, NULL);
     }
-    if (op == "add") return pixel_add_constant(input, get_param_int(argc, argv, "value", 30), NULL);
-    if (op == "sub") return pixel_subtract_constant(input, get_param_int(argc, argv, "value", 30), NULL);
-    if (op == "mul") return pixel_multiply_constant(input, get_param_double(argc, argv, "factor", 1.3), NULL);
-    if (op == "div") return pixel_divide_constant(input, get_param_double(argc, argv, "divisor", 1.3), NULL);
-    if (op == "gamma") return pixel_gamma(input, get_param_double(argc, argv, "gamma", 0.5), NULL);
-    if (op == "neg") return pixel_negative(input, NULL);
-    if (op == "and") return pixel_and_constant(input, get_param_int(argc, argv, "value", 240), NULL);
-    if (op == "or") return pixel_or_constant(input, get_param_int(argc, argv, "value", 15), NULL);
-    if (op == "xor") return pixel_xor_constant(input, get_param_int(argc, argv, "value", 255), NULL);
     if (op == "hist") return input;
+    ImageBuffer result;
+    if (run_arithmetic(op, input, argc, argv, result) ||
+        run_bitwise(op, input, argc, argv, result) ||
+        run_unary(op, input, argc, argv, result)) {
+        return result;
+    }
     *ok = false;
     return ImageBuffer();
 }

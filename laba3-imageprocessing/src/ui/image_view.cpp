@@ -12,6 +12,13 @@ ImageView::ImageView(int x, int y, int w, int h, const char* label_text)
       caption(label_text ? label_text : "") {
 }
 
+ImageView::~ImageView() {
+    if (fl_image) {
+        delete fl_image;
+        fl_image = NULL;
+    }
+}
+
 void ImageView::set_image(const ImageBuffer* image) {
     if (fl_image) {
         delete fl_image;

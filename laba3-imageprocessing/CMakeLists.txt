@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.15)
 project(ImageProcessing CXX)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -32,7 +34,7 @@ set(SOURCES
 
 add_executable(ImageProcessing ${SOURCES})
 
-target_include_directories(ImageProcessing PRIVATE src)
+target_include_directories(ImageProcessing PRIVATE src ${CMAKE_CURRENT_SOURCE_DIR}/third_party/fltk-1.4.5)
 
 target_link_libraries(ImageProcessing PRIVATE fltk fltk_images Threads::Threads)
 

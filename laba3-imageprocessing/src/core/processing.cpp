@@ -22,6 +22,17 @@ unsigned char clamp_byte(double value) {
     return static_cast<unsigned char>(value + 0.5);
 }
 
+int pixel_value(const unsigned char* row, int x, int channel, int channels) {
+    int offset = x * channels;
+    if (channel >= 0 && channel < channels) {
+        return row[offset + channel];
+    }
+    if (channels < 3) {
+        return row[offset];
+    }
+    return static_cast<int>(0.299 * row[offset] + 0.587 * row[offset + 1] + 0.114 * row[offset + 2] + 0.5);
+}
+
 }
 
 void compute_histogram(const ImageBuffer& image, int channel, int histogram[256]) {
@@ -34,15 +45,8 @@ void compute_histogram(const ImageBuffer& image, int channel, int histogram[256]
     int ch = image.channels();
     for (int y = 0; y < h; ++y) {
         const unsigned char* row = image.row(y);
-        if (channel >= 0 && channel < ch) {
-            for (int x = 0; x < w; ++x) {
-                histogram[row[x * ch + channel]] += 1;
-            }
-        } else {
-            for (int x = 0; x < w; ++x) {
-                double value = 0.299 * row[x * ch] + 0.587 * row[x * ch + 1] + 0.114 * row[x * ch + 2];
-                histogram[static_cast<int>(value + 0.5)] += 1;
-            }
+        for (int x = 0; x < w; ++x) {
+            histogram[pixel_value(row, x, channel, ch)] += 1;
         }
     }
 }
@@ -56,32 +60,19 @@ void compute_statistics(const ImageBuffer& image, int channel, double out[4]) {
     int h = image.height();
     int w = image.width();
     int ch = image.channels();
-    int count = w * h;
+    double count = static_cast<double>(w) * h;
     double sum = 0.0;
     double sum_sq = 0.0;
     int lo = 255;
     int hi = 0;
-    if (channel >= 0 && channel < ch) {
-        for (int y = 0; y < h; ++y) {
-            const unsigned char* row = image.row(y);
-            for (int x = 0; x < w; ++x) {
-                int v = row[x * ch + channel];
-                sum += v;
-                sum_sq += v * v;
-                if (v < lo) lo = v;
-                if (v > hi) hi = v;
-            }
-        }
-    } else {
-        for (int y = 0; y < h; ++y) {
-            const unsigned char* row = image.row(y);
-            for (int x = 0; x < w; ++x) {
-                int v = static_cast<int>(0.299 * row[x * ch] + 0.587 * row[x * ch + 1] + 0.114 * row[x * ch + 2] + 0.5);
-                sum += v;
-                sum_sq += v * v;
-                if (v < lo) lo = v;
-                if (v > hi) hi = v;
-            }
+    for (int y = 0; y < h; ++y) {
+        const unsigned char* row = image.row(y);
+        for (int x = 0; x < w; ++x) {
+            int v = pixel_value(row, x, channel, ch);
+            sum += v;
+            sum_sq += static_cast<double>(v) * v;
+            if (v < lo) lo = v;
+            if (v > hi) hi = v;
         }
     }
     double mean = sum / count;
@@ -159,46 +150,50 @@ ImageBuffer linear_contrast_manual(const ImageBuffer& image, int in_min, int in_
     return out;
 }
 
+void build_channel_histogram(const ImageBuffer& image, int c, int histogram[256]) {
+    for (int i = 0; i < 256; ++i) histogram[i] = 0;
+    int h = image.height();
+    int w = image.width();
+    int ch = image.channels();
+    for (int y = 0; y < h; ++y) {
+        const unsigned char* row = image.row(y);
+        for (int x = 0; x < w; ++x) {
+            histogram[row[x * ch + c]] += 1;
+        }
+    }
+}
+
+void histogram_to_map(const int histogram[256], long total, unsigned char map[256]) {
+    long cdf = 0;
+    long cdf_min = -1;
+    for (int i = 0; i < 256; ++i) {
+        cdf += histogram[i];
+        if (cdf_min < 0 && histogram[i] > 0) cdf_min = cdf;
+    }
+    long denom = total - cdf_min;
+    long run = 0;
+    for (int i = 0; i < 256; ++i) {
+        run += histogram[i];
+        long value = i;
+        if (denom > 0) value = (run - cdf_min) * 255 / denom;
+        if (value < 0) value = 0;
+        if (value > 255) value = 255;
+        map[i] = static_cast<unsigned char>(value);
+    }
+}
+
 ImageBuffer equalize_channel(const ImageBuffer& image, Progress* progress) {
     if (image.empty()) return clone_shape(image);
     int h = image.height();
     int w = image.width();
     int ch = image.channels();
     ImageBuffer out(w, h, ch);
-    int total = w * h;
+    long total = static_cast<long>(w) * h;
     for (int c = 0; c < ch; ++c) {
         int histogram[256];
-        for (int i = 0; i < 256; ++i) histogram[i] = 0;
-        for (int y = 0; y < h; ++y) {
-            const unsigned char* row = image.row(y);
-            for (int x = 0; x < w; ++x) {
-                histogram[row[x * ch + c]] += 1;
-            }
-        }
-        int cdf = 0;
-        int cdf_min = -1;
-        for (int i = 0; i < 256; ++i) {
-            cdf += histogram[i];
-            if (cdf_min < 0 && histogram[i] > 0) {
-                cdf_min = cdf;
-            }
-        }
+        build_channel_histogram(image, c, histogram);
         unsigned char map[256];
-        int denom = total - cdf_min;
-        if (denom <= 0) {
-            for (int i = 0; i < 256; ++i) {
-                map[i] = static_cast<unsigned char>(i);
-            }
-        } else {
-            for (int i = 0; i < 256; ++i) {
-                int count = 0;
-                for (int k = 0; k <= i; ++k) count += histogram[k];
-                int value = (count - cdf_min) * 255 / denom;
-                if (value < 0) value = 0;
-                if (value > 255) value = 255;
-                map[i] = static_cast<unsigned char>(value);
-            }
-        }
+        histogram_to_map(histogram, total, map);
         parallel_rows(h, max_threads(), [&](int y0, int y1) {
             for (int y = y0; y < y1; ++y) {
                 const unsigned char* src = image.row(y);
