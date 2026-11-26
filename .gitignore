@@ -1,1 +1,5 @@
 Conditions/
+AGENTS.md
+opencode.json
+.opencode/
+cmake-build-*/
