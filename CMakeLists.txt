@@ -32,3 +32,63 @@ add_subdirectory(
 )
 
 find_package(Threads REQUIRED)
+
+add_library(laba6_core STATIC
+        src/core/Mat4.cpp
+        src/core/Random.cpp
+        src/core/Mesh.cpp
+        src/core/DetailGenerator.cpp
+        src/core/Camera.cpp
+        src/core/Rasterizer.cpp
+        src/core/Scene3D.cpp
+)
+
+target_include_directories(laba6_core PUBLIC src)
+target_link_libraries(laba6_core PUBLIC Threads::Threads)
+
+if(MSVC)
+    target_compile_options(laba6_core PRIVATE /utf-8 /W3)
+else()
+    target_compile_options(laba6_core PRIVATE -Wall -Wextra)
+endif()
+
+if(WIN32)
+    target_compile_definitions(laba6_core PUBLIC _WIN32_WINNT=0x0501 WINVER=0x0501)
+endif()
+
+add_executable(Laba6
+        src/main.cpp
+        src/ui/MainWindow.cpp
+        src/ui/ViewCanvas.cpp
+        src/ui/InfoPanel.cpp
+)
+
+target_link_libraries(Laba6 PRIVATE laba6_core fltk_images)
+
+if(MSVC)
+    target_compile_options(Laba6 PRIVATE /utf-8 /W3)
+else()
+    target_compile_options(Laba6 PRIVATE -Wall -Wextra)
+endif()
+
+if(WIN32)
+    target_compile_definitions(Laba6 PRIVATE _WIN32_WINNT=0x0501 WINVER=0x0501)
+    target_link_options(Laba6 PRIVATE -mwindows -static -static-libgcc -static-libstdc++)
+endif()
+
+add_executable(Laba6Bench
+        src/bench_main.cpp
+)
+
+target_link_libraries(Laba6Bench PRIVATE laba6_core)
+
+if(MSVC)
+    target_compile_options(Laba6Bench PRIVATE /utf-8 /W3)
+else()
+    target_compile_options(Laba6Bench PRIVATE -Wall -Wextra)
+endif()
+
+if(WIN32)
+    target_compile_definitions(Laba6Bench PRIVATE _WIN32_WINNT=0x0501 WINVER=0x0501)
+    target_link_options(Laba6Bench PRIVATE -static -static-libgcc -static-libstdc++)
+endif()

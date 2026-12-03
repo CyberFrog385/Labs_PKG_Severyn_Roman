@@ -1,4 +1,7 @@
 Conditions/
+.idea/
+.DS_Store
+*.pages
 AGENTS.md
 opencode.json
 .opencode/
