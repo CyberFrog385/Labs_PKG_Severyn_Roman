@@ -1,0 +1,238 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						7
+					]
+				},
+				{
+					"build" : "third_party/fltk-1.4.5",
+					"childIndexes" : 
+					[
+						2,
+						3,
+						4,
+						5
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-third_party.fltk-1.4.5-Debug-f0719c829fb2e689cb74.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15.0"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "third_party/fltk-1.4.5",
+					"targetIndexes" : 
+					[
+						8
+					]
+				},
+				{
+					"build" : "third_party/fltk-1.4.5/zlib",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-third_party.fltk-1.4.5.zlib-Debug-8a320a2a5f73abfe4db5.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15.0"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "third_party/fltk-1.4.5/zlib",
+					"targetIndexes" : 
+					[
+						6
+					]
+				},
+				{
+					"build" : "third_party/fltk-1.4.5/png",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-third_party.fltk-1.4.5.png-Debug-c216893d7adbea41a88e.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15.0"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "third_party/fltk-1.4.5/png",
+					"targetIndexes" : 
+					[
+						5
+					]
+				},
+				{
+					"build" : "third_party/fltk-1.4.5/jpeg",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-third_party.fltk-1.4.5.jpeg-Debug-3302b74566a340f9b446.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15.0"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "third_party/fltk-1.4.5/jpeg",
+					"targetIndexes" : 
+					[
+						4
+					]
+				},
+				{
+					"build" : "third_party/fltk-1.4.5/src",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-third_party.fltk-1.4.5.src-Debug-fcb6dab0e55927e37336.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15.0"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "third_party/fltk-1.4.5/src",
+					"targetIndexes" : 
+					[
+						2,
+						3
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "Laba6",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						7
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1,
+						2,
+						3,
+						4,
+						5
+					],
+					"name" : "FLTK",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						2,
+						3,
+						4,
+						5,
+						6,
+						8
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "Laba6::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Laba6-Debug-6979b08f10a98329b6e6.json",
+					"name" : "Laba6",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "Laba6Bench::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Laba6Bench-Debug-be5a7d35c66fd7123165.json",
+					"name" : "Laba6Bench",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "fltk::@78843f3f0c4c390cb633",
+					"jsonFile" : "target-fltk-Debug-bbaa5a22aedaee492f68.json",
+					"name" : "fltk",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "fltk_images::@78843f3f0c4c390cb633",
+					"jsonFile" : "target-fltk_images-Debug-1295bb0b574fe41d4879.json",
+					"name" : "fltk_images",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "fltk_jpeg::@c11f080ed55beb670f27",
+					"jsonFile" : "target-fltk_jpeg-Debug-3ddd48ca6d2ecf8c7425.json",
+					"name" : "fltk_jpeg",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "fltk_png::@982aa55bbf67776acd26",
+					"jsonFile" : "target-fltk_png-Debug-6e4236ea76ea5f7f7093.json",
+					"name" : "fltk_png",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "fltk_z::@7160b87b356a9c49f5fe",
+					"jsonFile" : "target-fltk_z-Debug-5eef9024beff9a740769.json",
+					"name" : "fltk_z",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "laba6_core::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-laba6_core-Debug-1fb029cc6cea55ac4a6b.json",
+					"name" : "laba6_core",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "uninstall::@0e6a25215beb0292e831",
+					"jsonFile" : "target-uninstall-Debug-c777a9fb83b63070c57b.json",
+					"name" : "uninstall",
+					"projectIndex" : 1
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug",
+		"source" : "/Users/roman/projects/bsu/PKG/Laba6"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 8
+	}
+}

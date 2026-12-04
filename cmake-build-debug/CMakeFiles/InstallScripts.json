@@ -1,0 +1,12 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/cmake_install.cmake",
+		"/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/third_party/fltk-1.4.5/cmake_install.cmake",
+		"/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/third_party/fltk-1.4.5/zlib/cmake_install.cmake",
+		"/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/third_party/fltk-1.4.5/png/cmake_install.cmake",
+		"/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/third_party/fltk-1.4.5/jpeg/cmake_install.cmake",
+		"/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/third_party/fltk-1.4.5/src/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

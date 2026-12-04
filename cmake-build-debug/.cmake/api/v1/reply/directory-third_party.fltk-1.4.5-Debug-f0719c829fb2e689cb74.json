@@ -1,0 +1,226 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install",
+			"include",
+			"INSTALL_MAN"
+		],
+		"files" : 
+		[
+			"third_party/fltk-1.4.5/CMakeLists.txt",
+			"third_party/fltk-1.4.5/CMake/install.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 254,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 263,
+				"parent" : 0
+			},
+			{
+				"file" : 1,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 32,
+				"parent" : 3
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 40,
+				"parent" : 3
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 59,
+				"parent" : 3
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 71,
+				"parent" : 3
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 76,
+				"parent" : 3
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 101,
+				"parent" : 3
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 122,
+				"parent" : 3
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 109,
+				"parent" : 10
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 123,
+				"parent" : 3
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 109,
+				"parent" : 12
+			}
+		]
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "share/fltk",
+			"paths" : 
+			[
+				"cmake-build-debug/third_party/fltk-1.4.5/FLTKConfigVersion.cmake"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "include",
+			"paths" : 
+			[
+				"third_party/fltk-1.4.5/FL"
+			],
+			"type" : "directory"
+		},
+		{
+			"backtrace" : 5,
+			"component" : "Unspecified",
+			"destination" : "include",
+			"paths" : 
+			[
+				"cmake-build-debug/third_party/fltk-1.4.5/FL"
+			],
+			"type" : "directory"
+		},
+		{
+			"backtrace" : 6,
+			"component" : "Unspecified",
+			"destination" : "share/fltk",
+			"exportName" : "FLTK-Targets",
+			"exportTargets" : 
+			[
+				{
+					"id" : "fltk_z::@7160b87b356a9c49f5fe",
+					"index" : 6
+				},
+				{
+					"id" : "fltk_png::@982aa55bbf67776acd26",
+					"index" : 5
+				},
+				{
+					"id" : "fltk_jpeg::@c11f080ed55beb670f27",
+					"index" : 4
+				},
+				{
+					"id" : "fltk::@78843f3f0c4c390cb633",
+					"index" : 2
+				},
+				{
+					"id" : "fltk_images::@78843f3f0c4c390cb633",
+					"index" : 3
+				}
+			],
+			"paths" : 
+			[
+				"third_party/fltk-1.4.5/CMakeFiles/Export/d834f99d2561e0cf606204aa52b7071e/FLTK-Targets.cmake"
+			],
+			"type" : "export"
+		},
+		{
+			"backtrace" : 7,
+			"component" : "Unspecified",
+			"destination" : "share/fltk",
+			"paths" : 
+			[
+				"cmake-build-debug/third_party/fltk-1.4.5/etc/FLTKConfig.cmake"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 8,
+			"component" : "Unspecified",
+			"destination" : "share/fltk",
+			"paths" : 
+			[
+				"third_party/fltk-1.4.5/CMake/FLTK-Functions.cmake"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 9,
+			"component" : "Unspecified",
+			"destination" : "bin",
+			"paths" : 
+			[
+				"cmake-build-debug/third_party/fltk-1.4.5/bin/fltk-config"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 11,
+			"component" : "Unspecified",
+			"destination" : "share/man/man1",
+			"paths" : 
+			[
+				{
+					"from" : "third_party/fltk-1.4.5/documentation/src/fltk-config.man",
+					"to" : "fltk-config.1"
+				}
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 13,
+			"component" : "Unspecified",
+			"destination" : "share/man/man3",
+			"paths" : 
+			[
+				{
+					"from" : "third_party/fltk-1.4.5/documentation/src/fltk.man",
+					"to" : "fltk.3"
+				}
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "third_party/fltk-1.4.5",
+		"source" : "third_party/fltk-1.4.5"
+	}
+}

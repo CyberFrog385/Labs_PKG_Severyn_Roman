@@ -1,0 +1,71 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install",
+			"fl_add_library"
+		],
+		"files" : 
+		[
+			"third_party/fltk-1.4.5/CMake/fl_add_library.cmake",
+			"third_party/fltk-1.4.5/zlib/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 47,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 232,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 77,
+				"parent" : 0
+			}
+		]
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 2,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"third_party/fltk-1.4.5/lib/libfltk_z.a"
+			],
+			"targetId" : "fltk_z::@7160b87b356a9c49f5fe",
+			"targetIndex" : 6,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 3,
+			"component" : "Unspecified",
+			"destination" : "include/FL/images",
+			"paths" : 
+			[
+				"third_party/fltk-1.4.5/zlib/zconf.h",
+				"third_party/fltk-1.4.5/zlib/zlib.h",
+				"third_party/fltk-1.4.5/zlib/zutil.h"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "third_party/fltk-1.4.5/zlib",
+		"source" : "third_party/fltk-1.4.5/zlib"
+	}
+}

@@ -1,0 +1,2 @@
+/usr/bin/ar qc liblaba6_core.a CMakeFiles/laba6_core.dir/src/core/Mat4.cpp.o CMakeFiles/laba6_core.dir/src/core/Random.cpp.o CMakeFiles/laba6_core.dir/src/core/Mesh.cpp.o CMakeFiles/laba6_core.dir/src/core/DetailGenerator.cpp.o CMakeFiles/laba6_core.dir/src/core/Camera.cpp.o CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o
+/usr/bin/ranlib liblaba6_core.a

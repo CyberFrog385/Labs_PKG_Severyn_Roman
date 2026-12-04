@@ -1,0 +1,72 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install",
+			"fl_add_library"
+		],
+		"files" : 
+		[
+			"third_party/fltk-1.4.5/CMake/fl_add_library.cmake",
+			"third_party/fltk-1.4.5/png/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 98,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 232,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 139,
+				"parent" : 0
+			}
+		]
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 2,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"third_party/fltk-1.4.5/lib/libfltk_png.a"
+			],
+			"targetId" : "fltk_png::@982aa55bbf67776acd26",
+			"targetIndex" : 5,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 3,
+			"component" : "Unspecified",
+			"destination" : "include/FL/images",
+			"paths" : 
+			[
+				"third_party/fltk-1.4.5/png/png.h",
+				"third_party/fltk-1.4.5/png/pngconf.h",
+				"third_party/fltk-1.4.5/png/pnglibconf.h",
+				"third_party/fltk-1.4.5/png/pngprefix.h"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "third_party/fltk-1.4.5/png",
+		"source" : "third_party/fltk-1.4.5/png"
+	}
+}

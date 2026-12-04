@@ -1,0 +1,361 @@
+{
+	"archive" : {},
+	"artifacts" : 
+	[
+		{
+			"path" : "third_party/fltk-1.4.5/lib/libfltk_images.a"
+		}
+	],
+	"backtrace" : 2,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"fl_add_library",
+			"install",
+			"target_link_libraries",
+			"target_compile_definitions",
+			"add_definitions",
+			"include",
+			"include_directories"
+		],
+		"files" : 
+		[
+			"third_party/fltk-1.4.5/CMake/fl_add_library.cmake",
+			"third_party/fltk-1.4.5/src/CMakeLists.txt",
+			"third_party/fltk-1.4.5/CMake/options.cmake",
+			"third_party/fltk-1.4.5/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 845,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 68,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 232,
+				"parent" : 1
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 847,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 846,
+				"parent" : 0
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 99,
+				"parent" : 1
+			},
+			{
+				"file" : 3
+			},
+			{
+				"command" : 6,
+				"file" : 3,
+				"line" : 78,
+				"parent" : 7
+			},
+			{
+				"file" : 2,
+				"parent" : 8
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 720,
+				"parent" : 9
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 186,
+				"parent" : 9
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 212,
+				"parent" : 9
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 263,
+				"parent" : 9
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : " -Wno-deprecated -g -std=c++11 -arch arm64 -fcolor-diagnostics   -D_THREAD_SAFE -D_REENTRANT"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 6,
+					"define" : "FL_LIBRARY"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "HAVE_PNG_GET_VALID=1"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "HAVE_PNG_H=1"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "HAVE_PNG_SET_TRNS_TO_ALPHA=1"
+				},
+				{
+					"backtrace" : 10,
+					"define" : "_FILE_OFFSET_BITS=64"
+				},
+				{
+					"backtrace" : 10,
+					"define" : "_LARGEFILE64_SOURCE"
+				},
+				{
+					"backtrace" : 10,
+					"define" : "_LARGEFILE_SOURCE"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 11,
+					"path" : "/Users/roman/projects/bsu/PKG/Laba6/third_party/fltk-1.4.5/zlib"
+				},
+				{
+					"backtrace" : 12,
+					"path" : "/Users/roman/projects/bsu/PKG/Laba6/third_party/fltk-1.4.5/png"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "/Users/roman/projects/bsu/PKG/Laba6/third_party/fltk-1.4.5/jpeg"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/third_party/fltk-1.4.5/src/.."
+				},
+				{
+					"backtrace" : 5,
+					"path" : "/Users/roman/projects/bsu/PKG/Laba6/third_party/fltk-1.4.5/src/.."
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					2
+				],
+				"standard" : "11"
+			},
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "fltk_z::@7160b87b356a9c49f5fe"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "fltk_png::@982aa55bbf67776acd26"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "fltk_jpeg::@c11f080ed55beb670f27"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "fltk::@78843f3f0c4c390cb633"
+		}
+	],
+	"id" : "fltk_images::@78843f3f0c4c390cb633",
+	"install" : 
+	{
+		"destinations" : 
+		[
+			{
+				"backtrace" : 3,
+				"path" : "lib"
+			}
+		],
+		"prefix" : 
+		{
+			"path" : "/usr/local"
+		}
+	},
+	"name" : "fltk_images",
+	"nameOnDisk" : "libfltk_images.a",
+	"paths" : 
+	{
+		"build" : "third_party/fltk-1.4.5/src",
+		"source" : "third_party/fltk-1.4.5/src"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/fl_images_core.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/fl_write_png.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_BMP_Image.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_File_Icon2.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_GIF_Image.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_Anim_GIF_Image.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_Help_Dialog.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_ICO_Image.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_JPEG_Image.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_PNG_Image.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_PNM_Image.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_Image_Reader.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/Fl_SVG_Image.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/nanosvg.cxx",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/fltk-1.4.5/src/drivers/SVG/Fl_SVG_File_Surface.cxx",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "STATIC_LIBRARY"
+}

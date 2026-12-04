@@ -1,0 +1,73 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install",
+			"fl_add_library"
+		],
+		"files" : 
+		[
+			"third_party/fltk-1.4.5/CMake/fl_add_library.cmake",
+			"third_party/fltk-1.4.5/jpeg/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 67,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 232,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 112,
+				"parent" : 0
+			}
+		]
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 2,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"third_party/fltk-1.4.5/lib/libfltk_jpeg.a"
+			],
+			"targetId" : "fltk_jpeg::@c11f080ed55beb670f27",
+			"targetIndex" : 4,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 3,
+			"component" : "Unspecified",
+			"destination" : "include/FL/images",
+			"paths" : 
+			[
+				"third_party/fltk-1.4.5/jpeg/jconfig.h",
+				"third_party/fltk-1.4.5/jpeg/jerror.h",
+				"third_party/fltk-1.4.5/jpeg/jmorecfg.h",
+				"third_party/fltk-1.4.5/jpeg/jpeglib.h",
+				"third_party/fltk-1.4.5/jpeg/fltk_jpeg_prefix.h"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "third_party/fltk-1.4.5/jpeg",
+		"source" : "third_party/fltk-1.4.5/jpeg"
+	}
+}
