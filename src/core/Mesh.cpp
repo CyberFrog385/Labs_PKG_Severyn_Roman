@@ -15,6 +15,13 @@ void Mesh::AddTriangle(int a, int b, int c) {
     triangles_.push_back(Triangle(a, b, c));
 }
 
+void Mesh::AddTriangle(int a, int b, int c,
+                       const Triangle::TexCoord& uvA,
+                       const Triangle::TexCoord& uvB,
+                       const Triangle::TexCoord& uvC) {
+    triangles_.push_back(Triangle(a, b, c, uvA, uvB, uvC));
+}
+
 std::size_t Mesh::EdgeCount() const {
     std::set<Edge> edges;
     for (std::size_t i = 0; i < triangles_.size(); ++i) {

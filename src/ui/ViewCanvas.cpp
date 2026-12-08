@@ -7,8 +7,10 @@
 
 namespace lab {
 
-ViewCanvas::ViewCanvas(int x, int y, int w, int h, Mesh& mesh, Camera& camera)
-    : Fl_Widget(x, y, w, h), mesh_(mesh), camera_(camera), rasterizer_(),
+ViewCanvas::ViewCanvas(int x, int y, int w, int h, Mesh& mesh, Camera& camera,
+                       Texture& texture)
+    : Fl_Widget(x, y, w, h), mesh_(mesh), camera_(camera), texture_(texture),
+      rasterizer_(),
       dragging_(false), lastX_(0), lastY_(0) {
 }
 
@@ -22,7 +24,7 @@ void ViewCanvas::SetChangeCallback(Fl_Callback* callback, void* data) {
 
 void ViewCanvas::draw() {
     RasterImage image;
-    if (!rasterizer_.Render(mesh_, camera_, w(), h(), image)) {
+    if (!rasterizer_.Render(mesh_, camera_, w(), h(), image, &texture_)) {
         fl_color(FL_BLACK);
         fl_rectf(x(), y(), w(), h());
         return;

@@ -33,14 +33,29 @@ add_subdirectory(
 
 find_package(Threads REQUIRED)
 
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/res/texture.bmp")
+
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/res/texture.bmp")
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/res")
+    configure_file(
+            "${CMAKE_CURRENT_SOURCE_DIR}/res/texture.bmp"
+            "${CMAKE_CURRENT_BINARY_DIR}/res/texture.bmp"
+            COPYONLY
+    )
+endif()
+
 add_library(laba6_core STATIC
         src/core/Mat4.cpp
         src/core/Random.cpp
         src/core/Mesh.cpp
         src/core/DetailGenerator.cpp
         src/core/Camera.cpp
+        src/core/LetterGenerator.cpp
         src/core/Rasterizer.cpp
         src/core/Scene3D.cpp
+        src/core/texture.cpp
+        src/core/texture.h
 )
 
 target_include_directories(laba6_core PUBLIC src)

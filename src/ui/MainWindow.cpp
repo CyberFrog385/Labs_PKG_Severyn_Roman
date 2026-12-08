@@ -1,7 +1,9 @@
 #include "ui/MainWindow.h"
 
 #include <cmath>
+#include <cstddef>
 #include <ctime>
+#include <fstream>
 
 #include <FL/Fl_Button.H>
 #include <FL/Fl_Choice.H>
@@ -29,6 +31,17 @@ Fl_Value_Slider* AddSlider(int x, int y, int w, const char* label,
     return slider;
 }
 
+bool LoadTexture(Texture& texture) {
+    const char* paths[] = {"res/texture.bmp", "../res/texture.bmp"};
+    for (std::size_t i = 0; i < sizeof(paths) / sizeof(paths[0]); ++i) {
+        std::ifstream file(paths[i], std::ios::binary);
+        if (file.good()) {
+            return texture.load(paths[i]);
+        }
+    }
+    return false;
+}
+
 }
 
 MainWindow::MainWindow()
@@ -39,46 +52,57 @@ MainWindow::MainWindow(std::uint32_t seed)
     : Fl_Double_Window(1080, 720, "Laba6 — случайная 3D-деталь"),
       scene_(), camera_(),
       seed_(seed),
-      canvas_(0), info_(0), projection_(0), yaw_(0), pitch_(0),
+      texture_(), regenerate_(0), canvas_(0), info_(0), variant_(0),
+      projection_(0), yaw_(0), pitch_(0),
       zoom_(0), fov_(0) {
     begin();
     color(FL_BACKGROUND_COLOR);
 
-    canvas_ = new ViewCanvas(0, 0, 760, 720, scene_.Model(), camera_);
+    LoadTexture(texture_);
+
+    canvas_ = new ViewCanvas(0, 0, 760, 720, scene_.Model(), camera_, texture_);
     canvas_->SetChangeCallback(CanvasCallback, this);
     canvas_->box(FL_FLAT_BOX);
     canvas_->color(fl_rgb_color(22, 27, 38));
 
-    Fl_Box* heading = new Fl_Box(780, 14, 280, 30, "Случайная 3D-деталь");
+    Fl_Box* heading = new Fl_Box(780, 14, 280, 30, "3D-модель");
     heading->labelfont(FL_BOLD);
     heading->labelsize(18);
     heading->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
 
-    Fl_Button* regenerate = new Fl_Button(780, 52, 280, 34, "Создать новую деталь");
-    regenerate->callback(RegenerateCallback, this);
+    regenerate_ = new Fl_Button(780, 52, 280, 34, "Создать новую деталь");
+    regenerate_->callback(RegenerateCallback, this);
 
-    Fl_Box* projectionLabel = new Fl_Box(780, 92, 280, 18, "Проекция");
+    Fl_Box* variantLabel = new Fl_Box(780, 92, 280, 18, "Вариант");
+    variantLabel->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
+    variant_ = new Fl_Choice(780, 110, 280, 28);
+    variant_->add("Случайная деталь");
+    variant_->add("Буква С");
+    variant_->value(0);
+    variant_->callback(VariantCallback, this);
+
+    Fl_Box* projectionLabel = new Fl_Box(780, 144, 280, 18, "Проекция");
     projectionLabel->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
-    projection_ = new Fl_Choice(780, 110, 280, 30);
+    projection_ = new Fl_Choice(780, 162, 280, 28);
     projection_->add("Перспективная");
     projection_->add("Ортографическая");
     projection_->value(0);
     projection_->callback(SettingsCallback, this);
 
-    yaw_ = AddSlider(780, 168, 280, "Поворот вокруг Y", -180.0, 180.0, 0.0,
+    yaw_ = AddSlider(780, 202, 280, "Поворот вокруг Y", -180.0, 180.0, 0.0,
                      SettingsCallback, this);
-    pitch_ = AddSlider(780, 228, 280, "Поворот вокруг X", -75.0, 75.0, 17.0,
+    pitch_ = AddSlider(780, 250, 280, "Поворот вокруг X", -75.0, 75.0, 17.0,
                        SettingsCallback, this);
-    zoom_ = AddSlider(780, 288, 280, "Масштаб", 0.5, 2.0, 1.0,
+    zoom_ = AddSlider(780, 298, 280, "Масштаб", 0.5, 2.0, 1.0,
                       SettingsCallback, this);
     zoom_->step(0.05);
-    fov_ = AddSlider(780, 348, 280, "Угол перспективы", 25.0, 85.0, 45.0,
+    fov_ = AddSlider(780, 346, 280, "Угол перспективы", 25.0, 85.0, 45.0,
                      SettingsCallback, this);
     fov_->step(1.0);
 
-    info_ = new InfoPanel(780, 414, 280, 252);
+    info_ = new InfoPanel(780, 418, 280, 240);
     Fl_Box* help = new Fl_Box(
-        780, 674, 280, 38,
+        780, 670, 280, 42,
         "Перетаскивайте мышью для вращения.\nКолесо мыши меняет масштаб.");
     help->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE | FL_ALIGN_WRAP);
     help->labelsize(13);
@@ -86,8 +110,9 @@ MainWindow::MainWindow(std::uint32_t seed)
     end();
     resizable(canvas_);
     scene_.Regenerate(seed_);
-    info_->Show(scene_.Parameters(), scene_.Model());
+    info_->Show(scene_);
     UpdateSettings();
+    UpdateVariant();
 }
 
 void MainWindow::RegenerateCallback(Fl_Widget*, void* data) {
@@ -98,6 +123,10 @@ void MainWindow::SettingsCallback(Fl_Widget*, void* data) {
     static_cast<MainWindow*>(data)->UpdateSettings();
 }
 
+void MainWindow::VariantCallback(Fl_Widget*, void* data) {
+    static_cast<MainWindow*>(data)->UpdateVariant();
+}
+
 void MainWindow::CanvasCallback(Fl_Widget*, void* data) {
     static_cast<MainWindow*>(data)->UpdateRotationSliders();
 }
@@ -105,7 +134,21 @@ void MainWindow::CanvasCallback(Fl_Widget*, void* data) {
 void MainWindow::Regenerate() {
     seed_ += 0x9E3779B9u;
     scene_.Regenerate(seed_);
-    info_->Show(scene_.Parameters(), scene_.Model());
+    info_->Show(scene_);
+    canvas_->redrawView();
+}
+
+void MainWindow::UpdateVariant() {
+    const SceneVariant selected = variant_->value() == 0
+        ? SCENE_RANDOM_DETAIL
+        : SCENE_LETTER_C;
+    scene_.SetVariant(selected, seed_);
+    if (selected == SCENE_RANDOM_DETAIL) {
+        regenerate_->activate();
+    } else {
+        regenerate_->deactivate();
+    }
+    info_->Show(scene_);
     canvas_->redrawView();
 }
 

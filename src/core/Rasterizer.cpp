@@ -4,6 +4,8 @@
 #include <cmath>
 #include <limits>
 
+#include "core/texture.h"
+
 namespace lab {
 
 namespace {
@@ -31,7 +33,8 @@ unsigned char ColorChannel(double intensity, unsigned char base) {
 }
 
 bool Rasterizer::Render(const Mesh& mesh, const Camera& camera,
-                        int width, int height, RasterImage& image) const {
+                        int width, int height, RasterImage& image,
+                        const ::Texture* texture) const {
     if (width <= 0 || height <= 0) {
         image.width = 0;
         image.height = 0;
@@ -122,10 +125,6 @@ bool Rasterizer::Render(const Mesh& mesh, const Camera& camera,
         const Vec3 unitNormal = Normalize(normal);
         const double intensity = 0.22 +
             0.78 * std::max(0.0, Dot(unitNormal, light));
-        const unsigned char red = ColorChannel(intensity, baseR);
-        const unsigned char green = ColorChannel(intensity, baseG);
-        const unsigned char blue = ColorChannel(intensity, baseB);
-
         for (int y = minY; y <= maxY; ++y) {
             for (int x = minX; x <= maxX; ++x) {
                 const double px = x + 0.5;
@@ -148,6 +147,49 @@ bool Rasterizer::Render(const Mesh& mesh, const Camera& camera,
                     continue;
                 }
                 depthBuffer[pixelIndex] = pixelDepth;
+
+                unsigned char red = ColorChannel(intensity, baseR);
+                unsigned char green = ColorChannel(intensity, baseG);
+                unsigned char blue = ColorChannel(intensity, baseB);
+                if (texture != 0 && texture->width > 0 && texture->height > 0 &&
+                    !texture->pixels.empty()) {
+                    double u = w0 * triangle.uvA.u +
+                               w1 * triangle.uvB.u +
+                               w2 * triangle.uvC.u;
+                    double v = w0 * triangle.uvA.v +
+                               w1 * triangle.uvB.v +
+                               w2 * triangle.uvC.v;
+                    if (camera.perspective) {
+                        const double zA = -a.view.z;
+                        const double zB = -b.view.z;
+                        const double zC = -c.view.z;
+                        if (zA <= 1e-9 || zB <= 1e-9 || zC <= 1e-9) {
+                            continue;
+                        }
+                        const double inverseDepth =
+                            w0 / zA + w1 / zB + w2 / zC;
+                        if (inverseDepth <= 1e-12) {
+                            continue;
+                        }
+                        u = (w0 * triangle.uvA.u / zA +
+                             w1 * triangle.uvB.u / zB +
+                             w2 * triangle.uvC.u / zC) / inverseDepth;
+                        v = (w0 * triangle.uvA.v / zA +
+                             w1 * triangle.uvB.v / zB +
+                             w2 * triangle.uvC.v / zC) / inverseDepth;
+                    }
+                    u = std::max(0.0, std::min(1.0, u));
+                    v = std::max(0.0, std::min(1.0, v));
+                    const int textureX = static_cast<int>(
+                        u * static_cast<double>(texture->width - 1));
+                    const int textureY = static_cast<int>(
+                        (1.0 - v) * static_cast<double>(texture->height - 1));
+                    const ::Color texel = texture->getPixel(textureX, textureY);
+                    red = ColorChannel(intensity, texel.r);
+                    green = ColorChannel(intensity, texel.g);
+                    blue = ColorChannel(intensity, texel.b);
+                }
+
                 const std::size_t colorIndex = pixelIndex * 3;
                 image.pixels[colorIndex] = red;
                 image.pixels[colorIndex + 1] = green;

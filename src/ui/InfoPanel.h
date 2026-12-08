@@ -3,15 +3,14 @@
 
 #include <FL/Fl_Box.H>
 
-#include "core/DetailGenerator.h"
-#include "core/Mesh.h"
+#include "core/Scene3D.h"
 
 namespace lab {
 
 class InfoPanel : public Fl_Box {
 public:
     InfoPanel(int x, int y, int w, int h);
-    void Show(const DetailParams& params, const Mesh& mesh);
+    void Show(const Scene3D& scene);
 };
 
 }

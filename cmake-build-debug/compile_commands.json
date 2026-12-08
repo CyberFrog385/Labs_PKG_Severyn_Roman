@@ -31,6 +31,12 @@
 },
 {
   "directory": "/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug",
+  "command": "/usr/bin/c++  -I/Users/roman/projects/bsu/PKG/Laba6/src -g -std=c++11 -arch arm64 -fcolor-diagnostics -Wall -Wextra -o CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o -c /Users/roman/projects/bsu/PKG/Laba6/src/core/LetterGenerator.cpp",
+  "file": "/Users/roman/projects/bsu/PKG/Laba6/src/core/LetterGenerator.cpp",
+  "output": "CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o"
+},
+{
+  "directory": "/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug",
   "command": "/usr/bin/c++  -I/Users/roman/projects/bsu/PKG/Laba6/src -g -std=c++11 -arch arm64 -fcolor-diagnostics -Wall -Wextra -o CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o -c /Users/roman/projects/bsu/PKG/Laba6/src/core/Rasterizer.cpp",
   "file": "/Users/roman/projects/bsu/PKG/Laba6/src/core/Rasterizer.cpp",
   "output": "CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o"
@@ -40,6 +46,12 @@
   "command": "/usr/bin/c++  -I/Users/roman/projects/bsu/PKG/Laba6/src -g -std=c++11 -arch arm64 -fcolor-diagnostics -Wall -Wextra -o CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o -c /Users/roman/projects/bsu/PKG/Laba6/src/core/Scene3D.cpp",
   "file": "/Users/roman/projects/bsu/PKG/Laba6/src/core/Scene3D.cpp",
   "output": "CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o"
+},
+{
+  "directory": "/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug",
+  "command": "/usr/bin/c++  -I/Users/roman/projects/bsu/PKG/Laba6/src -g -std=c++11 -arch arm64 -fcolor-diagnostics -Wall -Wextra -o CMakeFiles/laba6_core.dir/src/core/texture.cpp.o -c /Users/roman/projects/bsu/PKG/Laba6/src/core/texture.cpp",
+  "file": "/Users/roman/projects/bsu/PKG/Laba6/src/core/texture.cpp",
+  "output": "CMakeFiles/laba6_core.dir/src/core/texture.cpp.o"
 },
 {
   "directory": "/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug",

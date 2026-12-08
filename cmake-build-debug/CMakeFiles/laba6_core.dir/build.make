@@ -142,10 +142,24 @@ CMakeFiles/laba6_core.dir/src/core/Camera.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/laba6_core.dir/src/core/Camera.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/roman/projects/bsu/PKG/Laba6/src/core/Camera.cpp -o CMakeFiles/laba6_core.dir/src/core/Camera.cpp.s
 
+CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o: CMakeFiles/laba6_core.dir/flags.make
+CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o: /Users/roman/projects/bsu/PKG/Laba6/src/core/LetterGenerator.cpp
+CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o: CMakeFiles/laba6_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o -MF CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o.d -o CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o -c /Users/roman/projects/bsu/PKG/Laba6/src/core/LetterGenerator.cpp
+
+CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/roman/projects/bsu/PKG/Laba6/src/core/LetterGenerator.cpp > CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.i
+
+CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/roman/projects/bsu/PKG/Laba6/src/core/LetterGenerator.cpp -o CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.s
+
 CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o: CMakeFiles/laba6_core.dir/flags.make
 CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o: /Users/roman/projects/bsu/PKG/Laba6/src/core/Rasterizer.cpp
 CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o: CMakeFiles/laba6_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o -MF CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o.d -o CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o -c /Users/roman/projects/bsu/PKG/Laba6/src/core/Rasterizer.cpp
 
 CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.i: cmake_force
@@ -159,7 +173,7 @@ CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.s: cmake_force
 CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o: CMakeFiles/laba6_core.dir/flags.make
 CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o: /Users/roman/projects/bsu/PKG/Laba6/src/core/Scene3D.cpp
 CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o: CMakeFiles/laba6_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o -MF CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o.d -o CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o -c /Users/roman/projects/bsu/PKG/Laba6/src/core/Scene3D.cpp
 
 CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.i: cmake_force
@@ -170,6 +184,20 @@ CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/roman/projects/bsu/PKG/Laba6/src/core/Scene3D.cpp -o CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.s
 
+CMakeFiles/laba6_core.dir/src/core/texture.cpp.o: CMakeFiles/laba6_core.dir/flags.make
+CMakeFiles/laba6_core.dir/src/core/texture.cpp.o: /Users/roman/projects/bsu/PKG/Laba6/src/core/texture.cpp
+CMakeFiles/laba6_core.dir/src/core/texture.cpp.o: CMakeFiles/laba6_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/laba6_core.dir/src/core/texture.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/laba6_core.dir/src/core/texture.cpp.o -MF CMakeFiles/laba6_core.dir/src/core/texture.cpp.o.d -o CMakeFiles/laba6_core.dir/src/core/texture.cpp.o -c /Users/roman/projects/bsu/PKG/Laba6/src/core/texture.cpp
+
+CMakeFiles/laba6_core.dir/src/core/texture.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/laba6_core.dir/src/core/texture.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/roman/projects/bsu/PKG/Laba6/src/core/texture.cpp > CMakeFiles/laba6_core.dir/src/core/texture.cpp.i
+
+CMakeFiles/laba6_core.dir/src/core/texture.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/laba6_core.dir/src/core/texture.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/roman/projects/bsu/PKG/Laba6/src/core/texture.cpp -o CMakeFiles/laba6_core.dir/src/core/texture.cpp.s
+
 # Object files for target laba6_core
 laba6_core_OBJECTS = \
 "CMakeFiles/laba6_core.dir/src/core/Mat4.cpp.o" \
@@ -177,8 +205,10 @@ laba6_core_OBJECTS = \
 "CMakeFiles/laba6_core.dir/src/core/Mesh.cpp.o" \
 "CMakeFiles/laba6_core.dir/src/core/DetailGenerator.cpp.o" \
 "CMakeFiles/laba6_core.dir/src/core/Camera.cpp.o" \
+"CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o" \
 "CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o" \
-"CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o"
+"CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o" \
+"CMakeFiles/laba6_core.dir/src/core/texture.cpp.o"
 
 # External object files for target laba6_core
 laba6_core_EXTERNAL_OBJECTS =
@@ -188,11 +218,13 @@ liblaba6_core.a: CMakeFiles/laba6_core.dir/src/core/Random.cpp.o
 liblaba6_core.a: CMakeFiles/laba6_core.dir/src/core/Mesh.cpp.o
 liblaba6_core.a: CMakeFiles/laba6_core.dir/src/core/DetailGenerator.cpp.o
 liblaba6_core.a: CMakeFiles/laba6_core.dir/src/core/Camera.cpp.o
+liblaba6_core.a: CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o
 liblaba6_core.a: CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o
 liblaba6_core.a: CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o
+liblaba6_core.a: CMakeFiles/laba6_core.dir/src/core/texture.cpp.o
 liblaba6_core.a: CMakeFiles/laba6_core.dir/build.make
 liblaba6_core.a: CMakeFiles/laba6_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX static library liblaba6_core.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX static library liblaba6_core.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/laba6_core.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/laba6_core.dir/link.txt --verbose=$(VERBOSE)
 

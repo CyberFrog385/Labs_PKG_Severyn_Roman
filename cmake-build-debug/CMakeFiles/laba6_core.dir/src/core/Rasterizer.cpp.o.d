@@ -764,4 +764,5 @@ CMakeFiles/laba6_core.dir/src/core/Rasterizer.cpp.o: \
   /Users/roman/projects/bsu/PKG/Laba6/src/core/Camera.h \
   /Users/roman/projects/bsu/PKG/Laba6/src/core/Mat4.h \
   /Users/roman/projects/bsu/PKG/Laba6/src/core/Vec3.h \
-  /Users/roman/projects/bsu/PKG/Laba6/src/core/Mesh.h
+  /Users/roman/projects/bsu/PKG/Laba6/src/core/Mesh.h \
+  /Users/roman/projects/bsu/PKG/Laba6/src/core/texture.h

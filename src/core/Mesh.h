@@ -13,9 +13,19 @@ struct Triangle {
     int a;
     int b;
     int c;
+    struct TexCoord {
+        double u;
+        double v;
+
+        TexCoord() : u(0.0), v(0.0) {}
+        TexCoord(double au, double av) : u(au), v(av) {}
+    } uvA, uvB, uvC;
 
     Triangle() : a(0), b(0), c(0) {}
     Triangle(int ia, int ib, int ic) : a(ia), b(ib), c(ic) {}
+    Triangle(int ia, int ib, int ic, const TexCoord& ta,
+             const TexCoord& tb, const TexCoord& tc)
+        : a(ia), b(ib), c(ic), uvA(ta), uvB(tb), uvC(tc) {}
 };
 
 struct Edge {
@@ -38,6 +48,10 @@ public:
 
     int AddVertex(const Vec3& p);
     void AddTriangle(int a, int b, int c);
+    void AddTriangle(int a, int b, int c,
+                     const Triangle::TexCoord& uvA,
+                     const Triangle::TexCoord& uvB,
+                     const Triangle::TexCoord& uvC);
 
     std::size_t VertexCount() const { return vertices_.size(); }
     std::size_t TriangleCount() const { return triangles_.size(); }

@@ -31,6 +31,20 @@ Vec3 TransformContourPoint(const Vec3& point, double centerX, double centerY,
                 centerY + scale * (x * s + y * c), z);
 }
 
+const Vec3& ContourPoint(int index, const std::vector<Vec3>& outer,
+                         const std::vector<Vec3>& hole) {
+    return index < static_cast<int>(outer.size())
+        ? outer[static_cast<std::size_t>(index)]
+        : hole[static_cast<std::size_t>(index) - outer.size()];
+}
+
+Triangle::TexCoord CapUV(const Vec3& point, const DetailParams& params) {
+    const double diameter = params.rOut * 2.0;
+    return Triangle::TexCoord(
+        (point.x - params.dx + params.rOut) / diameter,
+        (point.y - params.dy + params.rOut) / diameter);
+}
+
 }
 
 DetailParams DetailGenerator::MakeParams(std::uint32_t seed) {
@@ -159,8 +173,12 @@ Mesh DetailGenerator::Build(const DetailParams& params) {
         const int b = capTriangles[i + 1];
         const int c = capTriangles[i + 2];
         const int topOffset = static_cast<int>(kLayerCount * ringSize);
-        mesh.AddTriangle(a, c, b);
-        mesh.AddTriangle(topOffset + a, topOffset + b, topOffset + c);
+        const Triangle::TexCoord uvA = CapUV(ContourPoint(a, outer, hole), params);
+        const Triangle::TexCoord uvB = CapUV(ContourPoint(b, outer, hole), params);
+        const Triangle::TexCoord uvC = CapUV(ContourPoint(c, outer, hole), params);
+        mesh.AddTriangle(a, c, b, uvA, uvC, uvB);
+        mesh.AddTriangle(topOffset + a, topOffset + b, topOffset + c,
+                         uvA, uvB, uvC);
     }
 
     for (int layer = 0; layer < kLayerCount; ++layer) {
@@ -172,8 +190,16 @@ Mesh DetailGenerator::Build(const DetailParams& params) {
             const int b = lower + next;
             const int c = upper + next;
             const int d = upper + static_cast<int>(i);
-            mesh.AddTriangle(a, b, c);
-            mesh.AddTriangle(a, c, d);
+            const double u0 = static_cast<double>(i) / outer.size();
+            const double u1 = static_cast<double>(i + 1) / outer.size();
+            const double v0 = static_cast<double>(layer) / kLayerCount;
+            const double v1 = static_cast<double>(layer + 1) / kLayerCount;
+            const Triangle::TexCoord uvA(u0, v0);
+            const Triangle::TexCoord uvB(u1, v0);
+            const Triangle::TexCoord uvC(u1, v1);
+            const Triangle::TexCoord uvD(u0, v1);
+            mesh.AddTriangle(a, b, c, uvA, uvB, uvC);
+            mesh.AddTriangle(a, c, d, uvA, uvC, uvD);
         }
         const int holeOffset = static_cast<int>(outer.size());
         for (std::size_t i = 0; i < hole.size(); ++i) {
@@ -182,8 +208,16 @@ Mesh DetailGenerator::Build(const DetailParams& params) {
             const int b = lower + holeOffset + next;
             const int c = upper + holeOffset + next;
             const int d = upper + holeOffset + static_cast<int>(i);
-            mesh.AddTriangle(a, c, b);
-            mesh.AddTriangle(a, d, c);
+            const double u0 = static_cast<double>(i) / hole.size();
+            const double u1 = static_cast<double>(i + 1) / hole.size();
+            const double v0 = static_cast<double>(layer) / kLayerCount;
+            const double v1 = static_cast<double>(layer + 1) / kLayerCount;
+            const Triangle::TexCoord uvA(u0, v0);
+            const Triangle::TexCoord uvB(u1, v0);
+            const Triangle::TexCoord uvC(u1, v1);
+            const Triangle::TexCoord uvD(u0, v1);
+            mesh.AddTriangle(a, c, b, uvA, uvC, uvB);
+            mesh.AddTriangle(a, d, c, uvA, uvD, uvC);
         }
     }
     return mesh;

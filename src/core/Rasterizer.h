@@ -6,6 +6,8 @@
 #include "core/Camera.h"
 #include "core/Mesh.h"
 
+class Texture;
+
 namespace lab {
 
 struct RasterImage {
@@ -19,7 +21,8 @@ struct RasterImage {
 class Rasterizer {
 public:
     bool Render(const Mesh& mesh, const Camera& camera,
-                int width, int height, RasterImage& image) const;
+                int width, int height, RasterImage& image,
+                const ::Texture* texture = 0) const;
 };
 
 }

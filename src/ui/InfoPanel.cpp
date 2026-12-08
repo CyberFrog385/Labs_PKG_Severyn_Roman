@@ -14,16 +14,24 @@ InfoPanel::InfoPanel(int x, int y, int w, int h)
     labelfont(FL_HELVETICA);
 }
 
-void InfoPanel::Show(const DetailParams& params, const Mesh& mesh) {
+void InfoPanel::Show(const Scene3D& scene) {
+    const Mesh& mesh = scene.Model();
     std::ostringstream text;
-    text << "Случайная деталь\n"
-         << "Seed: " << params.seed << "\n\n"
-         << "Зубцов: " << params.teeth << "\n"
-         << "Сторон отверстия: " << params.holeSides << "\n"
-         << "Высота: " << std::fixed << std::setprecision(2) << params.height << "\n"
-         << "Скручивание: " << params.twist << " рад\n"
-         << "Сужение: " << params.taper << "\n\n"
-         << "Вершин: " << mesh.VertexCount() << "\n"
+    if (scene.Variant() == SCENE_RANDOM_DETAIL) {
+        const DetailParams& params = scene.Parameters();
+        text << "Случайная деталь\n"
+             << "Seed: " << params.seed << "\n"
+             << "Зубцов: " << params.teeth << "\n"
+             << "Сторон отверстия: " << params.holeSides << "\n"
+             << "Высота: " << std::fixed << std::setprecision(2)
+             << params.height << "\n"
+             << "Скручивание: " << params.twist << " рад\n"
+             << "Сужение: " << params.taper << "\n\n";
+    } else {
+        text << "Объёмная буква С\n"
+             << "Профиль вытянут вдоль Z\n\n";
+    }
+    text << "Вершин: " << mesh.VertexCount() << "\n"
          << "Рёбер: " << mesh.EdgeCount() << "\n"
          << "Треугольников: " << mesh.TriangleCount() << "\n"
          << "Эйлерова характеристика: " << mesh.Euler() << "\n"

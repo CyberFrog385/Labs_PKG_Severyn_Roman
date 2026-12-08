@@ -67,8 +67,8 @@ CMAKE_BINARY_DIR = /Users/roman/projects/bsu/PKG/Laba6/cmake-build-debug
 
 # Special rule for the target edit_cache
 edit_cache:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "No interactive CMake dialog available..."
-	/Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
+	/opt/homebrew/bin/ccmake -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
 .PHONY : edit_cache
 
 # Special rule for the target edit_cache
@@ -350,6 +350,30 @@ src/core/DetailGenerator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/laba6_core.dir/build.make CMakeFiles/laba6_core.dir/src/core/DetailGenerator.cpp.s
 .PHONY : src/core/DetailGenerator.cpp.s
 
+src/core/LetterGenerator.o: src/core/LetterGenerator.cpp.o
+.PHONY : src/core/LetterGenerator.o
+
+# target to build an object file
+src/core/LetterGenerator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/laba6_core.dir/build.make CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.o
+.PHONY : src/core/LetterGenerator.cpp.o
+
+src/core/LetterGenerator.i: src/core/LetterGenerator.cpp.i
+.PHONY : src/core/LetterGenerator.i
+
+# target to preprocess a source file
+src/core/LetterGenerator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/laba6_core.dir/build.make CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.i
+.PHONY : src/core/LetterGenerator.cpp.i
+
+src/core/LetterGenerator.s: src/core/LetterGenerator.cpp.s
+.PHONY : src/core/LetterGenerator.s
+
+# target to generate assembly for a file
+src/core/LetterGenerator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/laba6_core.dir/build.make CMakeFiles/laba6_core.dir/src/core/LetterGenerator.cpp.s
+.PHONY : src/core/LetterGenerator.cpp.s
+
 src/core/Mat4.o: src/core/Mat4.cpp.o
 .PHONY : src/core/Mat4.o
 
@@ -469,6 +493,30 @@ src/core/Scene3D.s: src/core/Scene3D.cpp.s
 src/core/Scene3D.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/laba6_core.dir/build.make CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.s
 .PHONY : src/core/Scene3D.cpp.s
+
+src/core/texture.o: src/core/texture.cpp.o
+.PHONY : src/core/texture.o
+
+# target to build an object file
+src/core/texture.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/laba6_core.dir/build.make CMakeFiles/laba6_core.dir/src/core/texture.cpp.o
+.PHONY : src/core/texture.cpp.o
+
+src/core/texture.i: src/core/texture.cpp.i
+.PHONY : src/core/texture.i
+
+# target to preprocess a source file
+src/core/texture.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/laba6_core.dir/build.make CMakeFiles/laba6_core.dir/src/core/texture.cpp.i
+.PHONY : src/core/texture.cpp.i
+
+src/core/texture.s: src/core/texture.cpp.s
+.PHONY : src/core/texture.s
+
+# target to generate assembly for a file
+src/core/texture.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/laba6_core.dir/build.make CMakeFiles/laba6_core.dir/src/core/texture.cpp.s
+.PHONY : src/core/texture.cpp.s
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -596,6 +644,9 @@ help:
 	@echo "... src/core/DetailGenerator.o"
 	@echo "... src/core/DetailGenerator.i"
 	@echo "... src/core/DetailGenerator.s"
+	@echo "... src/core/LetterGenerator.o"
+	@echo "... src/core/LetterGenerator.i"
+	@echo "... src/core/LetterGenerator.s"
 	@echo "... src/core/Mat4.o"
 	@echo "... src/core/Mat4.i"
 	@echo "... src/core/Mat4.s"
@@ -611,6 +662,9 @@ help:
 	@echo "... src/core/Scene3D.o"
 	@echo "... src/core/Scene3D.i"
 	@echo "... src/core/Scene3D.s"
+	@echo "... src/core/texture.o"
+	@echo "... src/core/texture.i"
+	@echo "... src/core/texture.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

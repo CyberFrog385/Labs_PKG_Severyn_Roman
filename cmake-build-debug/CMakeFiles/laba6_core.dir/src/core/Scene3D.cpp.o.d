@@ -764,4 +764,5 @@ CMakeFiles/laba6_core.dir/src/core/Scene3D.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cstdarg \
   /Users/roman/projects/bsu/PKG/Laba6/src/core/Mesh.h \
   /Users/roman/projects/bsu/PKG/Laba6/src/core/Mat4.h \
-  /Users/roman/projects/bsu/PKG/Laba6/src/core/Vec3.h
+  /Users/roman/projects/bsu/PKG/Laba6/src/core/Vec3.h \
+  /Users/roman/projects/bsu/PKG/Laba6/src/core/LetterGenerator.h

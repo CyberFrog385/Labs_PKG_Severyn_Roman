@@ -781,6 +781,7 @@ CMakeFiles/Laba6.dir/src/ui/ViewCanvas.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cstdarg \
   /Users/roman/projects/bsu/PKG/Laba6/src/core/Rasterizer.h \
+  /Users/roman/projects/bsu/PKG/Laba6/src/core/texture.h \
   /Users/roman/projects/bsu/PKG/Laba6/third_party/fltk-1.4.5/src/../FL/fl_draw.H \
   /Users/roman/projects/bsu/PKG/Laba6/third_party/fltk-1.4.5/src/../FL/Fl_Graphics_Driver.H \
   /Users/roman/projects/bsu/PKG/Laba6/third_party/fltk-1.4.5/src/../FL/Fl_Device.H \

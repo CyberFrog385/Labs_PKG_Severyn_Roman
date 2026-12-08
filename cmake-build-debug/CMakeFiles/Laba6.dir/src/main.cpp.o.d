@@ -793,4 +793,5 @@ CMakeFiles/Laba6.dir/src/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wbuffer_convert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cstdarg \
-  /Users/roman/projects/bsu/PKG/Laba6/src/core/Mesh.h
+  /Users/roman/projects/bsu/PKG/Laba6/src/core/Mesh.h \
+  /Users/roman/projects/bsu/PKG/Laba6/src/core/texture.h
